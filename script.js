@@ -136,6 +136,11 @@ const questions = [
 
 let currentStep = 0;
 
+const welcomeCard = document.getElementById("welcome-card");
+const startBtn = document.getElementById("start-btn");
+const safePanel = document.getElementById("safe-panel");
+const quizCard = document.getElementById("quiz-card");
+
 const digitsGrid = document.getElementById("digits-grid");
 const questionNumber = document.getElementById("question-number");
 const questionText = document.getElementById("question-text");
@@ -143,6 +148,15 @@ const optionsGrid = document.getElementById("options-grid");
 const hintText = document.getElementById("hint-text");
 const progressText = document.getElementById("progress-text");
 const safeStatus = document.getElementById("safe-status");
+
+// Кнопка запуска квеста со стартового экрана
+startBtn.onclick = () => {
+    welcomeCard.classList.add("hidden");
+    safePanel.classList.remove("hidden");
+    quizCard.classList.remove("hidden");
+    initSafe();
+    loadQuestion();
+};
 
 function initSafe() {
     digitsGrid.innerHTML = "";
@@ -199,9 +213,9 @@ function checkAnswer(selectedIndex, btnElement) {
 }
 
 function openSafe() {
-    safeStatus.textContent = "🔓 СЕЙФ ДЛЯ НАСТИ ОТКРЫТ!";
+    safeStatus.textContent = "🔓 СЕЙФ НАСТИ ОТКРЫТ!";
     safeStatus.style.color = "#34d399";
-    document.getElementById("quiz-card").classList.add("hidden");
+    quizCard.classList.add("hidden");
     document.getElementById("final-card").classList.remove("hidden");
 
     confetti({
@@ -210,6 +224,3 @@ function openSafe() {
         origin: { y: 0.6 }
     });
 }
-
-initSafe();
-loadQuestion();

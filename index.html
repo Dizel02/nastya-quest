@@ -8,17 +8,30 @@
 </head>
 <body>
     <div class="container">
-        <!-- Табло сейфа на 19 цифр -->
-        <div class="safe-panel">
+        <!-- Стартовый экран приветствия -->
+        <div class="welcome-card" id="welcome-card">
+            <div class="welcome-icon">🔐🎁</div>
+            <h1>Привет, Настя! С Днём Рождения!</h1>
+            <p class="welcome-text">
+                Сегодня тебя ждёт секретная миссия — <strong>взлом праздничного сейфа</strong>, внутри которого спрятан твой подарок!
+            </p>
+            <p class="welcome-subtext">
+                Шифр состоит из <strong>19 цифр</strong>. Отвечай на вопросы о наших общих воспоминаниях — каждый правильный ответ будет открывать одну цифру на замке.
+            </p>
+            <button class="start-btn" id="start-btn">Начать взлом сейфа 🚀</button>
+        </div>
+
+        <!-- Табло сейфа на 19 цифр (скрыто до нажатия кнопки) -->
+        <div class="safe-panel hidden" id="safe-panel">
             <div class="safe-header">
-                <span id="safe-status">🔒 СЕЙФ ДЛЯ НАСТИ ЗАБЛОКИРОВАН</span>
+                <span id="safe-status">🔒 СЕЙФ НАСТИ ЗАБЛОКИРОВАН</span>
                 <span id="progress-text">0 / 19</span>
             </div>
             <div class="digits-grid" id="digits-grid"></div>
         </div>
 
-        <!-- Карточка с вопросами -->
-        <div class="quiz-card" id="quiz-card">
+        <!-- Карточка с вопросами (скрыта до нажатия кнопки) -->
+        <div class="quiz-card hidden" id="quiz-card">
             <div class="question-number" id="question-number">Вопрос 1 из 19</div>
             <h2 class="question-text" id="question-text">Загрузка...</h2>
             <div class="options-grid" id="options-grid"></div>
