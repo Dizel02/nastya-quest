@@ -25,58 +25,61 @@ body {
     background: #1e293b;
     border: 1px solid #334155;
     border-radius: 24px;
-    padding: 32px 24px;
+    padding: 36px 24px;
     text-align: center;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
 .welcome-icon {
-    font-size: 48px;
+    font-size: 54px;
     margin-bottom: 16px;
 }
 
 .welcome-card h1 {
-    font-size: 26px;
+    font-size: 28px;
     color: #38bdf8;
     margin-bottom: 16px;
     line-height: 1.3;
 }
 
 .welcome-text {
-    font-size: 16px;
+    font-size: 17px;
     color: #f8fafc;
     line-height: 1.5;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .welcome-subtext {
-    font-size: 14px;
+    font-size: 15px;
     color: #94a3b8;
     line-height: 1.5;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
 }
 
+/* Большая яркая кнопка старта */
 .start-btn {
     width: 100%;
+    min-height: 68px;
     background: linear-gradient(135deg, #10b981 0%, #059669 100%);
     color: #ffffff;
     border: none;
-    border-radius: 14px;
-    padding: 16px 20px;
-    font-size: 17px;
-    font-weight: 700;
+    border-radius: 18px;
+    padding: 20px 28px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    box-shadow: 0 10px 28px rgba(16, 185, 129, 0.45);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .start-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(16, 185, 129, 0.6);
 }
 
 .start-btn:active {
-    transform: translateY(0);
+    transform: scale(0.98);
 }
 
 /* Табло сейфа */
