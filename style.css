@@ -18,6 +18,8 @@ body {
 .container {
     width: 100%;
     max-width: 480px;
+    position: relative;
+    z-index: 2;
 }
 
 /* Стартовый экран */
@@ -56,7 +58,7 @@ body {
     margin-bottom: 32px;
 }
 
-/* Большая яркая кнопка старта */
+/* Большая кнопка старта */
 .start-btn {
     width: 100%;
     min-height: 68px;

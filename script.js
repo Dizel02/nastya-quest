@@ -149,7 +149,6 @@ const hintText = document.getElementById("hint-text");
 const progressText = document.getElementById("progress-text");
 const safeStatus = document.getElementById("safe-status");
 
-// Кнопка запуска квеста со стартового экрана
 startBtn.onclick = () => {
     welcomeCard.classList.add("hidden");
     safePanel.classList.remove("hidden");
@@ -212,15 +211,73 @@ function checkAnswer(selectedIndex, btnElement) {
     }
 }
 
+// Простой встроенный салют без внешних библиотек
+function launchFireworks() {
+    const canvas = document.createElement("canvas");
+    canvas.style.position = "fixed";
+    canvas.style.top = "0";
+    canvas.style.left = "0";
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.pointerEvents = "none";
+    canvas.style.zIndex = "9999";
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ["#34d399", "#38bdf8", "#fbbf24", "#f472b6", "#a78bfa"];
+    const particles = [];
+
+    for (let i = 0; i < 120; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        particles.push({
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            size: Math.random() * 5 + 3,
+            alpha: 1
+        });
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+
+        particles.forEach(p => {
+            if (p.alpha > 0) {
+                active = true;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.15;
+                p.alpha -= 0.015;
+
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        });
+
+        if (active) {
+            requestAnimationFrame(animate);
+        } else {
+            canvas.remove();
+        }
+    }
+
+    animate();
+}
+
 function openSafe() {
     safeStatus.textContent = "🔓 СЕЙФ НАСТИ ОТКРЫТ!";
     safeStatus.style.color = "#34d399";
     quizCard.classList.add("hidden");
     document.getElementById("final-card").classList.remove("hidden");
-
-    confetti({
-        particleCount: 150,
-        spread: 90,
-        origin: { y: 0.6 }
-    });
+    launchFireworks();
 }
