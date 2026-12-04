@@ -167,8 +167,9 @@ body {
 }
 
 .final-note {
-    font-size: 13px !important;
-    color: #94a3b8 !important;
+    font-size: 14px !important;
+    color: #e2e8f0 !important;
+    font-weight: 500;
 }
 
 @keyframes shake {
